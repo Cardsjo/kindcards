@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بطاقة لطيفة · A Kind Card</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap">
+<style>
+:root{--bg:#fbeff0;--card:#fffafa;--ink:#4a2530;--sub:#8a5a66;--rose:#d94f70;--rose2:#f2a1b5;--leaf:#6f9a6a;--line:#f0cdd5}
+@media (prefers-color-scheme:dark){:root{--bg:#2a1a20;--card:#3a2229;--ink:#fbe9ed;--sub:#d9a9b5;--rose:#ee7a98;--rose2:#8f3d55;--leaf:#7fae79;--line:#5a3340}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px 40px;gap:18px}
+.card{position:relative;width:100%;max-width:380px;aspect-ratio:4/5;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:34px 30px;box-shadow:0 10px 30px rgba(217,79,112,.15)}
+.card .bg{position:absolute;width:300px;height:300px;inset-inline-start:-90px;bottom:-90px;opacity:.13}
+.card .corner{position:absolute;width:96px;height:96px;inset-inline-end:-10px;top:-8px;transform:rotate(18deg)}
+.ar{font-size:30px;font-weight:700;line-height:1.5;position:relative}
+.en{margin-top:14px;font-size:18px;color:var(--sub);line-height:1.4;position:relative;direction:ltr}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-size:16px;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;background:var(--rose);color:#fff}
+button.alt{background:transparent;color:var(--rose);border:1.5px solid var(--rose)}
+.hint{font-size:14px;color:var(--sub);text-align:center;max-width:380px}
+.box{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.box h2{margin:0;font-size:18px}
+textarea{font:inherit;font-size:17px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);resize:none;height:84px}
+.thanks{display:none;flex-direction:column;align-items:center;gap:12px;width:100%;text-align:center}
+.thanks.on{display:flex}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="rose" viewBox="0 0 100 100">
+<ellipse cx="30" cy="84" rx="14" ry="6" transform="rotate(-25 30 84)" fill="var(--leaf)"/>
+<ellipse cx="70" cy="84" rx="14" ry="6" transform="rotate(25 70 84)" fill="var(--leaf)"/>
+<circle cx="50" cy="46" r="34" fill="var(--rose2)"/>
+<circle cx="50" cy="46" r="26" fill="var(--rose)"/>
+<circle cx="50" cy="46" r="18" fill="var(--rose2)"/>
+<circle cx="50" cy="46" r="10" fill="var(--rose)"/>
+<path d="M50 46c4-1 6 2 4 5s-8 3-11-1-1-12 7-13 15 5 14 14" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/>
+</symbol></defs></svg>
+
+<div class="card" id="card">
+<svg class="bg"><use href="#rose"/></svg>
+<svg class="corner"><use href="#rose"/></svg>
+<div class="ar" id="ar"></div>
+<div class="en" id="en"></div>
+</div>
+
+<div class="btns" id="btns"><button id="next">عبارة ثانية · Another</button></div>
+<div class="hint" id="hint">صوّر البطاقة بالشاشة واحتفظ فيها · Take a screenshot to keep it</div>
+
+<div class="box" id="writeBox">
+<h2>اكتب عبارة لشخص ثاني · Write one for someone else</h2>
+<textarea id="txt" maxlength="90" placeholder="جملة قصيرة ولطيفة… · A short kind line…"></textarea>
+<button id="send">أرسل · Send</button>
+</div>
+
+<div class="thanks" id="thanks">
+<div class="card" style="max-width:300px"><svg class="bg"><use href="#rose"/></svg><svg class="corner"><use href="#rose"/></svg><div class="ar" id="mine" style="font-size:24px"></div></div>
+<div>شكرًا لك! شاركها مع شخص ثاني · Thank you! Share it with someone</div>
+<div class="btns"><button id="share">شاركها · Share</button><button class="alt" id="again">اكتب وحدة ثانية · Write another</button></div>
+</div>
+
+<script>
+const pool=[
+["أنت أهم مما تظن","You matter more than you think"],
+["ابتسامتك تفرق","Your smile makes a difference"],
+["يومك رح يكون أحلى","Your day will get better"],
+["أنت كفاية كما أنت","You are enough as you are"],
+["الله يفرّح قلبك","May your heart be happy"],
+["أنت شخص لطيف","You are kind"],
+["الأيام الحلوة جاية","Good days are coming"],
+["شكرًا لأنك موجود","Thank you for being here"],
+["خطوة صغيرة وبتوصل","One small step and you'll get there"],
+["قلبك طيب والناس بتحس فيه","Your kind heart is felt by others"],
+["أنت تستحق كل خير","You deserve all good things"],
+["كل شي رح يصير أحسن","Everything will be okay"],
+["أنت مصدر فرح لغيرك","You bring joy to others"],
+["خليك قوي، أنت قدها","Stay strong, you've got this"],
+["شكرًا لأنك ما استسلمت","Thank you for not giving up"],
+["وجودك بيعمل فرق","Your presence makes a difference"]
+];
+let cur=-1,last="";
+const $=id=>document.getElementById(id);
+function next(){let i;do{i=Math.floor(Math.random()*pool.length)}while(i===cur);cur=i;$("ar").textContent=pool[i][0];$("en").textContent=pool[i][1];}
+$("next").onclick=next;next();
+const parts=["card","btns","hint","writeBox"];
+$("send").onclick=()=>{const t=$("txt").value.trim();if(!t)return;last=t;$("mine").textContent=t;$("txt").value="";parts.forEach(i=>$(i).classList.add("hidden"));$("thanks").classList.add("on");};
+$("again").onclick=()=>{parts.forEach(i=>$(i).classList.remove("hidden"));$("thanks").classList.remove("on");next();};
+$("share").onclick=()=>{const m=last+" 🌹";if(navigator.share){navigator.share({text:m}).catch(()=>{});}else{window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");}};
+</script>
+</body>
+</html>
